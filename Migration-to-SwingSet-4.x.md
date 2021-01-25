@@ -42,8 +42,8 @@ Any search/replace described herein was done in the Eclipse IDE using "Eclipse->
 4. replace `setPredefinedOptions(SSComboBox.INCLUDE_EXCLUDE_OPTION)` with `setOptions(IncludeExclude.class)` and add `import om.nqadmin.swingset.enums.IncludeExclude;`
 5. replace `setPredefinedOptions(SSComboBox.SEX_OPTION)` with `setOptions(Gender3.class)` and add `import om.nqadmin.swingset.enums.Gender3;`
 6. replace `setSelectedIndex(-1)` with `setSelectedMapping(null)`
-7. replace `setSelectedIndex(` with `setSelectedMapping(` **CAUTION: Only safe if combo mapping are sequential starting from 0**
-8. replace `getSelectedIndex(` with `getSelectedMapping(` **CAUTION: Only safe if combo mapping are sequential starting from 0**
+7. replace `setSelectedIndex(` with `setSelectedMapping(` **CAUTION: Only safe if combo mappings are sequential starting from 0**
+8. replace `getSelectedIndex(` with `getSelectedMapping(` **CAUTION: Only safe if combo mappings are sequential starting from 0**
 
 ### Other:
 

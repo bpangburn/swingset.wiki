@@ -34,16 +34,27 @@ Any search/replace described herein was done in the Eclipse IDE using "Eclipse->
 2. replace `SSJdbcRowSetImpl` with `RowSet`
 3. replace `SSRowSet` with `RowSet`
 
-### Fix deprecations:
+### Fix general deprecations:
 
 1. replace `SSConnection` with `Connection` (Do NOT limit to 'Whole word' in order to capture method calls. E.g., `getSSConnection()` to `getConnection()`)
 2. replace `SSDBNavImp` with `SSDBNavImpl` (adding "l")
-3. replace `setPredefinedOptions(SSComboBox.YES_NO_OPTION)` with `setOptions(YesNo.class)` and add `import com.nqadmin.swingset.enums.YesNo;`
-4. replace `setPredefinedOptions(SSComboBox.INCLUDE_EXCLUDE_OPTION)` with `setOptions(IncludeExclude.class)` and add `import om.nqadmin.swingset.enums.IncludeExclude;`
-5. replace `setPredefinedOptions(SSComboBox.SEX_OPTION)` with `setOptions(Gender3.class)` and add `import om.nqadmin.swingset.enums.Gender3;`
-6. replace `setSelectedIndex(-1)` with `setSelectedMapping(null)`
+
+### Fix combo box deprecations (SSComboBox and SSDBComboBox):
+
+Generally speaking, getSelectedIndex() and setSelectedIndex() are to be avoid due to availability of null/blank first item in some comboboxes. This can dynamically impact what is stored at Index=0 (and thus all other indices).
+
+Terminology and method names have been updated for clarity and consistency. Generally combo boxes are comprised of 'Options', which are the items displayed in the combo box and optional 'Mappings', which are the corresponding values for each Option and bound to a database table column. If Mappings are not supplied then Mapping values are automatically assigned sequentially starting from 0. Previously, 'Item' or 'StringValue" were used to refer to the Options displayed in a combo box and 'Value' was used to refer to the corresponding Mapping for each Option.
+
+1. replace `setPredefinedOptions(SSComboBox.YES_NO_OPTION)` with `setOptions(YesNo.class)` and add `import com.nqadmin.swingset.enums.YesNo;`
+2. replace `setPredefinedOptions(SSComboBox.INCLUDE_EXCLUDE_OPTION)` with `setOptions(IncludeExclude.class)` and add `import com.nqadmin.swingset.enums.IncludeExclude;`
+3. replace `setPredefinedOptions(SSComboBox.SEX_OPTION)` with `setOptions(Gender3.class)` and add `import om.nqadmin.swingset.enums.Gender3;`
+4. replace `setSelectedIndex(-1)` with `setSelectedMapping(null)`
+5. replace `setSelectedValue(` with `setSelectedMapping(`
+6. replace `setSelectedStringValue` with `setSelectedOption`
 7. replace `setSelectedIndex(` with `setSelectedMapping(` **CAUTION: Only safe if combo mappings are sequential starting from 0**
 8. replace `getSelectedIndex(` with `getSelectedMapping(` **CAUTION: Only safe if combo mappings are sequential starting from 0**
+9. replace `getSelectedValue` with `getSelectedMapping`
+10. replace `updateItem` with `updateOption`
 
 ### Other:
 

@@ -56,7 +56,8 @@ Previously there were three 'PredefinedOptions' for SSComboBoxes: YES_NO_OPTION,
 7. replace `setSelectedIndex(` with `setSelectedMapping(` **CAUTION: Only safe if combo mappings are sequential starting from 0**
 8. replace `getSelectedIndex(` with `getSelectedMapping(` **CAUTION: Only safe if combo mappings are sequential starting from 0**
 9. replace `getSelectedValue` with `getSelectedMapping`
-10. replace `updateItem` with `updateOption`
+10. replace `addItem` with `addOption`
+11. replace `updateItem` with `updateOption`
 
 ### Other:
 

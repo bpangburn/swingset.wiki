@@ -63,3 +63,4 @@ Previously there were three 'PredefinedOptions' for SSComboBoxes: YES_NO_OPTION,
 
 1. Make sure application user interface (UI) is instantiated on the Swing Event Dispatch Thread. E.g., `SwingUtilities.invokeLater(() -> new MyTopLevelScreen());`
 2. Avoid empty constructor for SSDBComboBox() in declarations as parameterized constructor is typically used to initialize database connection, sql, primary key column and display column. If query is to be set in updateSSDBComobBoxes() method of SSFormViewScreenHelper, then null can be passed as _query parameter in constructor.
+3. When using SSFormViewScreenHelper, there is no need to create/maintain an SSTextField for the primary key column. The helper maintains one that can be accessed via get getTxtPrimaryKey();

@@ -45,7 +45,7 @@ getSelectedValue() and setSelectedValue() have been deprecated and replaced by g
 
 getSelectedIndex() and setSelectedIndex() have been deprecated and are to be avoided due to availability of null/blank first item in some comboboxes. This can dynamically impact what is stored at Index==0 (and thus all other indices).
 
-getSelectedIndex() and setSelectedIndex() can generally be replaced by getSelectedMapping() and setSelectedMapping(), but ***only if no custom mappings are specified***. If there are custom mappings, then getSelectedIndex() will generally return a ***different*** value than getSelectedMapping(). For example, with a custom mapping of ({red, green, blue},{10,5,27}), if 'blue' is selected, getSelectedIndex() would return '2' (if there is not a null first item) and getSelectedMapping() would return '5'.
+getSelectedIndex() and setSelectedIndex() can generally be replaced by getSelectedMapping() and setSelectedMapping(), but ***only if no custom mappings are specified***. If there are custom mappings, then getSelectedIndex() will generally return a ***different*** value than getSelectedMapping(). For example, with a custom mapping of ({red, green, blue},{10,5,27}), if 'blue' is selected, getSelectedIndex() will return '2' (if there is not a null/blank first item) and getSelectedMapping() will return '5'.
 
 Terminology and method names have been updated for clarity and consistency. Generally combo boxes are comprised of 'Options', which are the items displayed in the combo box and optionally specified 'Mappings', which are the corresponding values for each Option and bound to a database table column. If Mappings are not supplied then Mapping values are automatically assigned sequentially starting from 0. Previously, 'Item' or 'StringValue" were used to refer to the Options displayed in a combo box and 'Value' was used to refer to the corresponding Mapping for each Option.
 
@@ -57,8 +57,8 @@ Previously there were three 'PredefinedOptions' for SSComboBoxes: YES_NO_OPTION,
 4. replace `setSelectedIndex(-1)` with `setSelectedMapping(null)`
 5. replace `setSelectedValue(` with `setSelectedMapping(` (enums should result in a compile error so changes those to `setSelectedEnum(` )
 6. replace `setSelectedStringValue` with `setSelectedOption`
-7. replace `setSelectedIndex(` with `setSelectedMapping(` - ***CAUTION: Only safe if combo mappings are sequential and start from 0***
-8. replace `getSelectedIndex(` with `getSelectedMapping(` - ***CAUTION: Only safe if combo mappings are sequential and start from 0***
+7. replace `setSelectedIndex(` with `setSelectedMapping(` - ***CAUTION: Only safe if combo mappings are sequential and start from 0. See example above.***
+8. replace `getSelectedIndex(` with `getSelectedMapping(` - ***CAUTION: Only safe if combo mappings are sequential and start from 0. See example above.***
 9. replace `getSelectedValue` with `getSelectedMapping`
 10. replace `addItem` with `addOption`
 11. replace `updateItem` with `updateOption`

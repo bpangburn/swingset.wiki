@@ -41,9 +41,9 @@ Any search/replace described herein was done in the Eclipse IDE using "Eclipse->
 
 ### Fix combo box deprecations (SSComboBox and SSDBComboBox):
 
-Generally speaking, getSelectedIndex() and setSelectedIndex() are to be avoid due to availability of null/blank first item in some comboboxes. This can dynamically impact what is stored at Index=0 (and thus all other indices).
+getSelectedIndex() and setSelectedIndex() have been deprecated and are to be avoided due to availability of null/blank first item in some comboboxes. This can dynamically impact what is stored at Index=0 (and thus all other indices).
 
-Terminology and method names have been updated for clarity and consistency. Generally combo boxes are comprised of 'Options', which are the items displayed in the combo box and optional 'Mappings', which are the corresponding values for each Option and bound to a database table column. If Mappings are not supplied then Mapping values are automatically assigned sequentially starting from 0. Previously, 'Item' or 'StringValue" were used to refer to the Options displayed in a combo box and 'Value' was used to refer to the corresponding Mapping for each Option.
+Terminology and method names have been updated for clarity and consistency. Generally combo boxes are comprised of 'Options', which are the items displayed in the combo box and optionally specified 'Mappings', which are the corresponding values for each Option and bound to a database table column. If Mappings are not supplied then Mapping values are automatically assigned sequentially starting from 0. Previously, 'Item' or 'StringValue" were used to refer to the Options displayed in a combo box and 'Value' was used to refer to the corresponding Mapping for each Option.
 
 Previously there were three 'PredefinedOptions' for SSComboBoxes: YES_NO_OPTION, INCLUDED_EXCLUDE_OPTION, and SEX_OPTION. These have been replaced with Java Enumerations, YesNo, IncludedExclude, and Gender3 all in the `com.nqadmin.swingset.enums` package. The method `setPredefinedOptions()` has been deprecated and now `setOptions()` will take an enumeration class name as a parameter (e.g., `setOptions(YesNo.class)`). The developer may also user their own custom enumeration classes. All enumerations have implied Mappings indexed sequentially from 0. Enumerated combo box options may be referenced with `getSelectedEnum()`, `setSelectedEnum(<enum>)`, `getSelectedMapping()`, and `setSelectedMapping(<int>)`. E.g. `myIECombo.setSelectedEnum(IncludeExclude.EXCLUDE)`, `myYNCombo.setSelectedMapping(1)` (to set to Yes since YES is the second enumerated item in YesNo), `if (myYNCombo.getSelectedEnum()==YesNo.YES {`).
 
@@ -53,8 +53,8 @@ Previously there were three 'PredefinedOptions' for SSComboBoxes: YES_NO_OPTION,
 4. replace `setSelectedIndex(-1)` with `setSelectedMapping(null)`
 5. replace `setSelectedValue(` with `setSelectedMapping(` (enums should result in a compile error so changes those to `setSelectedEnum(` )
 6. replace `setSelectedStringValue` with `setSelectedOption`
-7. replace `setSelectedIndex(` with `setSelectedMapping(` **CAUTION: Only safe if combo mappings are sequential starting from 0**
-8. replace `getSelectedIndex(` with `getSelectedMapping(` **CAUTION: Only safe if combo mappings are sequential starting from 0**
+7. replace `setSelectedIndex(` with `setSelectedMapping(` - ***CAUTION: Only safe if combo mappings are sequential starting from 0***
+8. replace `getSelectedIndex(` with `getSelectedMapping(` - ***CAUTION: Only safe if combo mappings are sequential starting from 0***
 9. replace `getSelectedValue` with `getSelectedMapping`
 10. replace `addItem` with `addOption`
 11. replace `updateItem` with `updateOption`

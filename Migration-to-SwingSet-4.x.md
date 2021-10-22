@@ -55,10 +55,10 @@ Previously there were three 'PredefinedOptions' for SSComboBoxes: YES_NO_OPTION,
 2. replace `setPredefinedOptions(SSComboBox.INCLUDE_EXCLUDE_OPTION)` with `setOptions(IncludeExclude.class)` and add `import com.nqadmin.swingset.enums.IncludeExclude;`
 3. replace `setPredefinedOptions(SSComboBox.SEX_OPTION)` with `setOptions(Gender3.class)` and add `import com.nqadmin.swingset.enums.Gender3;`
 4. replace `setSelectedIndex(-1)` with `setSelectedMapping(null)`
-5. replace `setSelectedValue(` with `setSelectedMapping(` (enums should result in a compile error so changes those to `setSelectedEnum(` )
+5. replace `setSelectedValue` with `setSelectedMapping` (enums should result in a compile error so change those to `setSelectedEnum`)
 6. replace `setSelectedStringValue` with `setSelectedOption`
-7. replace `setSelectedIndex(` with `setSelectedMapping(` - ***CAUTION: Only safe if combo mappings are sequential and start from 0. See example above.***
-8. replace `getSelectedIndex(` with `getSelectedMapping(` - ***CAUTION: Only safe if combo mappings are sequential and start from 0. See example above.***
+7. replace `setSelectedIndex` with `setSelectedMapping` - ***CAUTION: Only safe if combo mappings are sequential and start from 0. See example above.***
+8. replace `getSelectedIndex` with `getSelectedMapping` - ***CAUTION: Only safe if combo mappings are sequential and start from 0. See example above.***
 9. replace `getSelectedValue` with `getSelectedMapping`
 10. replace `addItem` with `addOption`
 11. replace `updateItem` with `updateOption`

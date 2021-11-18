@@ -21,6 +21,8 @@ OpenJDK 64-Bit Server VM (build 11.0.11+9-Ubuntu-0ubuntu2.20.04, mixed mode)
 user@domain:~$ javac -version
 javac 11.0.11
 ```
+Note that we could use `sudo update-alternatives --config java`, but that only changes the java version, not the javac version. `update-alternatives` would have to be run for each Java component.
+
 Now we want a $JAVA_HOME environment variable that points to our JDK:
 ```
 user@domain:~$ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64

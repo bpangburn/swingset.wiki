@@ -1,0 +1,35 @@
+These instructions are based on running Java in a Linux environment so the instructions may be a bit different on another OS, especially the first part to set the java/javac versions and $JAVA_HOME environment variable.
+
+First, we want to make sure we're running Java 9+. I try to stay with LTS releases so I'm using Java 11. Note that I would use Java 17 except my OS is still using Apache Maven 3.6.3, which does not appear to be compatible with Java 17.
+
+As of 2021-11-18, we're still compiling for a Java 8 target, but we use the Java 9+ JavaDoc compiler as the results are much nicer and we have some JavaDoc markup that is not supported in Java 8.
+
+Linux allows you to have a separate versions of java and javac so I use `update-java-alternatives` which keeps them aligned. E.g.
+```
+user@domain:~$ sudo update-java-alternatives -l
+java-1.11.0-openjdk-amd64      1111       /usr/lib/jvm/java-1.11.0-openjdk-amd64
+java-1.17.0-openjdk-amd64      1711       /usr/lib/jvm/java-1.17.0-openjdk-amd64
+java-1.8.0-openjdk-amd64       1081       /usr/lib/jvm/java-1.8.0-openjdk-amd64
+
+user@domain:~$ sudo update-java-alternatives -s java-1.11.0-openjdk-amd64
+
+user@domain:~$ java -version
+openjdk version "11.0.11" 2021-04-20
+OpenJDK Runtime Environment (build 11.0.11+9-Ubuntu-0ubuntu2.20.04)
+OpenJDK 64-Bit Server VM (build 11.0.11+9-Ubuntu-0ubuntu2.20.04, mixed mode)
+
+user@domain:~$ javac -version
+javac 11.0.11
+```
+Now we want a $JAVA_HOME environment variable that points to our JDK:
+```
+user@domain:~$ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+
+user@domain:~$ echo $JAVA_HOME
+/usr/lib/jvm/java-11-openjdk-amd64
+```
+If you want to set $JAVA_HOME permanently, this link is a solid guide:
+https://www.linuxfordevices.com/tutorials/linux/set-the-java-home-variable
+
+(to be continued....)
+

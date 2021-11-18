@@ -31,5 +31,17 @@ user@domain:~$ echo $JAVA_HOME
 If you want to set $JAVA_HOME permanently, this link is a solid guide:
 https://www.linuxfordevices.com/tutorials/linux/set-the-java-home-variable
 
-(to be continued....)
+Now we want to make sure that our Maven plugins and dependencies are up-to-date. Navigate to the top-level SwingSet folder and run the commands to check for newer plugins and dependencies across all SwingSet projects:
+```
+user@domain:~$ cd git/swingset/
+user@domain:~/git/swingset$ mvn versions:display-plugin-updates
+user@domain:~/git/swingset$ mvn versions:display-dependency-updates
+```
+Each command will generate a moderate amount of output, but for each POM/component you want to look for:
+`All plugins with a version specified are using the latest versions.`
+Or:
+`No dependencies in Dependencies have newer versions.`
 
+Note that this is not bulletproof. For example, at the time of writing the Dependency Check Maven Plugin in our POMs was 6.4.1, but checking the Maven Repository at https://mvnrepository.com/artifact/org.owasp/dependency-check-maven showed that 6.5.0 was available.
+
+(to be continued...)

@@ -1,4 +1,8 @@
+# Introduction
+
 These instructions are based on running Java in a Linux environment so the instructions may be a bit different on another OS, especially the first part to set the java/javac versions and $JAVA_HOME environment variable.
+
+# Java Version
 
 First, we want to make sure we're running Java 9+. I try to stay with LTS releases so I'm using Java 11. Note that I would use Java 17 except my OS is still using Apache Maven 3.6.3, which does not appear to be compatible with Java 17.
 
@@ -33,6 +37,8 @@ user@domain:~$ echo $JAVA_HOME
 If you want to set $JAVA_HOME permanently, this link is a solid guide:
 https://www.linuxfordevices.com/tutorials/linux/set-the-java-home-variable
 
+# Plugin and Dependency Checks
+
 Now we want to make sure that our Maven plugins and dependencies are up-to-date. Navigate to the top-level SwingSet folder and run the commands to check for newer plugins and dependencies across all SwingSet projects:
 ```
 user@domain:~$ cd git/swingset/
@@ -46,10 +52,46 @@ Or:
 
 Note that this is not bulletproof. For example, at the time of writing the Dependency Check Maven Plugin in our POMs was 6.4.1, but checking the Maven Repository at https://mvnrepository.com/artifact/org.owasp/dependency-check-maven showed that 6.5.0 was available.
 
+# Vulnerability Tests
+
 Next we want to run the Dependency Check Maven Plugin, which will output an html report, dependency-check-report.html, in the 'target' subfolder of each project/subproject. If all dependencies and plugins are up-to-date then there may not be much that can be done about any outstanding vulnerabilities. I'm generally less concerned about vulnerabilities in the POM dependencies than those in any SwingSet or SwingSet Demo dependency jars (e.g., GlazedLists, Log4J, JdbcRowSetImpl, H2 database).
 ```
 user@domain:~/git/swingset$ mvn org.owasp:dependency-check-maven:check
 ```
+# Encryption Keys
 
+Make sure that the SwingSet public/private keys are setup on the local machine with `user@domain:~$ gpg --list-keys`.
 
-(to be continued...)
+If not dump them to a text file (e.g. swingsetkeys.txt) and import them using `user@domain:~$ gpg --import ./tmp/swingsetkeys.txt`. _**You will need the passphrase before importing the keys.**_ **Make sure to permanently delete any temporary text files created for importing the keys.**
+
+Make sure that settings.xml is saved in the .m2/ folder of the user's home folder. This will have sensitive info such as the passphrase for the gpg signing key and the jira/sonatype login for deploying the Maven artifacts.
+
+# Housekeeping
+
+Before making a release:
+1. Make sure the CHANGELOG.txt file is up-to-date.
+2. Review all POMs (3) to make sure that "-SNAPSHOT" has been removed from the <version> variable and for swingset-demo from both <version> and <version.swingset>.
+3. Check GitHub for any outstanding pull requests on the branch to be used for the release. Generally releases are done from "master" or "X.Y.Z-SNAPSHOT".
+4. Make sure that your local machine is using the proper branch (in Eclipse, right-click project, Team, Switch To).
+5. Fetch and pull any updates for the branch.
+
+# Compile, Package, & Deploy
+(to do)
+
+# Tag Version on GitHub
+(to do)
+
+# Release Artifact on Sonatype
+(to do)
+
+# Add Release on GitHub
+(to do)
+
+# Clean Up
+
+After making a release:
+1. Make a new SNAPSHOT branch on GitHub.
+2. Switch to the new SNAPSHOT locally.
+3. Increment the version number and append "-SNAPSHOT" to the <version> variable in all POMs (3). Make the same change to the <version.swingset> variable in the swingset-demo POM.
+4. Add a block for the next release to the top of the CHANGELOG.txt file with a release date of "TBD".
+5. Delete the prior version snapshot branch on GitHub.

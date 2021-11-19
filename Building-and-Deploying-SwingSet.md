@@ -81,8 +81,9 @@ Before making a release:
 
 1. From the home folder, move to the main swingset project folder (not the parent folder): `user@domain:~$ cd git/swingset/swingset/`.
 2. Perform a clean/verify with Maven, which will create the project jars and sign the files with the GPG key: `user@domain:~$ mvn clean verify -Prelease,java-9-plus`.
-3. From the home folder, move to the swingset demo project folder: `user@domain:~$ cd git/swingset/swingset-demo/`.
-4. Perform a clean/verify with Maven, which will create the project jars and sign the files with the GPG key: `user@domain:~$ mvn clean verify -Prelease`.
+3. Presuming there are no errors for step 2, install SwingSet into your local Maven repository so that the demo will see it during compilation: `user@domain:~$ mvn install -Prelease,java-9-plus`
+4. From the home folder, move to the swingset demo project folder: `user@domain:~$ cd git/swingset/swingset-demo/`.
+5. Perform a clean/verify with Maven, which will create the project jars and sign the files with the GPG key: `user@domain:~$ mvn clean verify -Prelease`.
 
 # Tag Version on GitHub from Eclipse
 

@@ -25,6 +25,8 @@ OpenJDK 64-Bit Server VM (build 11.0.11+9-Ubuntu-0ubuntu2.20.04, mixed mode)
 user@domain:~$ javac -version
 javac 11.0.11
 ```
+If you see a warning of `update-alternatives: error: no alternatives for mozilla-javaplugin.so` it should be safe to ignore for SwingSet.
+
 Note that we could use `sudo update-alternatives --config java`, but that only changes the java version, not the javac version. `update-alternatives` would have to be run for each Java component.
 
 Now we want a $JAVA_HOME environment variable that points to our JDK:
@@ -76,13 +78,26 @@ Before making a release:
 5. Fetch and pull any updates for the branch.
 
 # Compile, Package, & Deploy
-(to do)
 
-# Tag Version on GitHub
-(to do)
+1. From the home folder, move to the main swingset project folder (not the parent folder): `user@domain:~$ cd git/swingset/swingset/`.
+2. Perform a clean/verify with Maven, which will create the project jars and sign the files with the GPG key: `user@domain:~$ mvn clean verify -Prelease,java-9-plus`.
+3. From the home folder, move to the swingset demo project folder: `user@domain:~$ cd git/swingset/swingset-demo/`.
+4. Perform a clean/verify with Maven, which will create the project jars and sign the files with the GPG key: `user@domain:~$ mvn clean verify -Prelease`.
+
+# Tag Version on GitHub from Eclipse
+
+1. Make sure that the correct branch (usually "master") is loaded into Eclipse and up-to-date.
+2. Right click on "swingset-parent" and select Team->Advanced->Create Tag.
+3. For "Tag name:" enter `swingset-x.y.z` (substituting version number).
+4. For "Tag message" enter `SwingSet x.y.z as released yyyy-mm-dd` (substituting version number and date).
+5. Press "Create Tag and Start Push".
 
 # Release Artifact on Sonatype
-(to do)
+
+1. From the home folder, move to the main swingset project folder (not the parent folder): `user@domain:~$ cd git/swingset/swingset/`.
+2. Perform a clean/deploy with Maven, which will create the project jars, sign the files with the GPG key, and attempt to deploy them to the Sonatype nexus repository manager: `user@domain:~$ mvn clean verify -Prelease,java-9-plus`.
+3. Log into the repository manager at: https://oss.sonatype.org/#welcome and log in.
+4. Select "Staging Repositories" from the menu on the left.
 
 # Add Release on GitHub
 (to do)

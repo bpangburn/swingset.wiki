@@ -77,10 +77,10 @@ Before making a release:
 4. Make sure that your local machine is using the proper branch (in Eclipse, right-click project, Team, Switch To).
 5. Fetch and pull any updates for the branch.
 
-# Compile, Package, & Deploy
+# Compile, Package, & Install into Local Maven Repository
 
 1. From the home folder, move to the main swingset project folder (not the parent folder): `user@domain:~$ cd git/swingset/swingset/`.
-2. Perform a clean/verify with Maven, which will create the project jars and sign the files with the GPG key: `user@domain:~$ mvn clean verify -Prelease,java-9-plus`.
+2. Perform a clean/verify with Maven, which will create the project jars and sign the files with the GPG key: `user@domain:~$ mvn clean verify -Prelease,java-9-plus`. If you do not have the GPG key for SwingSet, then it's probably better to use `package` instead of `verify` to skip the signing. Without the GPG key you won't be able to do a full deployment to the Sonatype nexus repository manager.
 3. Presuming there are no errors for step 2, install SwingSet into your local Maven repository so that the demo will see it during compilation: `user@domain:~$ mvn install -Prelease,java-9-plus`
 4. From the home folder, move to the swingset demo project folder: `user@domain:~$ cd git/swingset/swingset-demo/`.
 5. Perform a clean/verify with Maven, which will create the project jars and sign the files with the GPG key: `user@domain:~$ mvn clean verify -Prelease`.
@@ -96,12 +96,32 @@ Before making a release:
 # Release Artifact on Sonatype
 
 1. From the home folder, move to the main swingset project folder (not the parent folder): `user@domain:~$ cd git/swingset/swingset/`.
-2. Perform a clean/deploy with Maven, which will create the project jars, sign the files with the GPG key, and attempt to deploy them to the Sonatype nexus repository manager: `user@domain:~$ mvn clean verify -Prelease,java-9-plus`.
+2. Perform a clean/deploy with Maven, which will create the project jars, sign the files with the GPG key, and attempt to deploy them to the Sonatype nexus repository manager: `user@domain:~$ mvn clean deploy -Prelease,java-9-plus`.
 3. Log into the repository manager at: https://oss.sonatype.org/#welcome and log in.
 4. Select "Staging Repositories" from the menu on the left.
+5. Check the box for the entry with Status of "closed" and Description of "com.nqadmin.swingset:swingset:x.y.z" and press the "Release" button. When prompted you can add a description such as "swingset-4.0.5 artifact release" and then press "Confirm".
+6. If you see a Repository with a description such as "Implicitly created (auto staging)." you can select it and press "Drop".
 
 # Add Release on GitHub
-(to do)
+1. Log in to GitHub.
+2. Navigate to the Release page: https://github.com/bpangburn/swingset/releases
+3. Copy the text from the prior release.
+4. Right-click on the Draft a new release button and open it in a new tab.
+5. Select the appropriate tag.
+6. Paste in the prior release contents and update accordingly (e.g., copy latest CHANGELOG entries, update the links to point at the latest release).
+7. Attach the binary files for the release:
+```
+git/swingset/swingset/target/:
+
+    swingset-x.y.z-javadoc.jar
+    swingset-x.y.z-sources.jar
+    swingset-x.y.z.jar
+
+git/swingset/swingset-demo/target/:
+
+    swingset-demo-x.y.z-jar-with-dependencies.jar
+    swingset-demo-x.y.z-sources.jar
+```
 
 # Clean Up
 

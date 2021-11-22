@@ -122,6 +122,7 @@ git/swingset/swingset-demo/target/:
     swingset-demo-x.y.z-jar-with-dependencies.jar
     swingset-demo-x.y.z-sources.jar
 ```
+8. Press the Publish release button.
 
 # Clean Up
 

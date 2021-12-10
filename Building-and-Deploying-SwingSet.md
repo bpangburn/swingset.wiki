@@ -57,6 +57,14 @@ Note that this is not bulletproof. For example, at the time of writing the Depen
 # Vulnerability Tests
 
 Next we want to run the Dependency Check Maven Plugin, which will output an html report, dependency-check-report.html, in the 'target' subfolder of each project/subproject. If all dependencies and plugins are up-to-date then there may not be much that can be done about any outstanding vulnerabilities. I'm generally less concerned about vulnerabilities in the POM dependencies than those in any SwingSet or SwingSet Demo dependency jars (e.g., GlazedLists, Log4J, JdbcRowSetImpl, H2 database).
+
+In order to check the demo the latest SwingSet SNAPSHOT will need to be installed in the local Maven repository.
+```
+user@domain:~$ cd git/swingset/swingset
+user@domain:~/git/swingset/swingset$ mvn mvn clean install -Prelease,java-9-plus
+user@domain:~/git/swingset/swingset$ cd..
+```
+Now from the parent SwingSet folder we can run the Dependency Check.
 ```
 user@domain:~/git/swingset$ mvn org.owasp:dependency-check-maven:check
 ```

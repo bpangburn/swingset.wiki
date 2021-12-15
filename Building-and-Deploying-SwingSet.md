@@ -61,7 +61,7 @@ Next we want to run the Dependency Check Maven Plugin, which will output an html
 In order to check the demo the latest SwingSet SNAPSHOT will need to be installed in the local Maven repository.
 ```
 user@domain:~$ cd git/swingset/swingset
-user@domain:~/git/swingset/swingset$ mvn mvn clean install -Prelease,java-9-plus
+user@domain:~/git/swingset/swingset$ mvn clean install -Prelease,java-9-plus
 user@domain:~/git/swingset/swingset$ cd..
 ```
 Now from the parent SwingSet folder we can run the Dependency Check.

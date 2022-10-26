@@ -79,7 +79,7 @@ Make sure that settings.xml is saved in the .m2/ folder of the user's home folde
 # Housekeeping
 
 Before making a release:
-1. Make sure the CHANGELOG.txt file is up-to-date.
+1. Make sure the CHANGELOG.txt and CHANGELOG-POMS.txt files are up-to-date (including the release date).
 2. Review all POMs (3) to make sure that "-SNAPSHOT" has been removed from the <version> variable and for swingset-demo from both <version> and <version.swingset>.
 3. Check GitHub for any outstanding pull requests on the branch to be used for the release. Generally releases are done from "master" or "X.Y.Z-SNAPSHOT".
 4. Make sure that your local machine is using the proper branch (in Eclipse, right-click project, Team, Switch To).

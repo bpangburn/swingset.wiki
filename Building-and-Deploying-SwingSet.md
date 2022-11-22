@@ -69,7 +69,9 @@ Now from the parent SwingSet folder we can run the Dependency Check.
 ```
 user@domain:~/git/swingset$ mvn org.owasp:dependency-check-maven:check
 ```
-_Note that if the command line interface (CLI) is showing an older version of the OWASP Dependency-Check a last resort fix is to delete the "/.m2/repository" folder._ _**Don't delete the entire ".m2" folder or settings.xml will be lost.**_
+_Note that if the command line interface (CLI) is showing an older version of the OWASP Dependency-Check an easy fix is to add the version number to the command:_
+`mvn org.owasp:dependency-check-maven:7.3.2:check`
+_A last resort fix is to delete the "/.m2/repository" folder._ _**Don't delete the entire ".m2" folder or settings.xml will be lost.**_
 
 # Encryption Keys
 

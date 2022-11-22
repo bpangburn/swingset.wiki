@@ -44,6 +44,7 @@ https://www.linuxfordevices.com/tutorials/linux/set-the-java-home-variable
 Now we want to make sure that our Maven plugins and dependencies are up-to-date. Navigate to the top-level SwingSet folder and run the commands to check for newer plugins and dependencies across all SwingSet projects:
 ```
 user@domain:~$ cd git/swingset/
+user@domain:~/git/swingset$ mvn versions:display-property-updates
 user@domain:~/git/swingset$ mvn versions:display-plugin-updates
 user@domain:~/git/swingset$ mvn versions:display-dependency-updates
 ```

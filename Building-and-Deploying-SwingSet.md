@@ -6,7 +6,7 @@ These instructions are based on running Java in a Linux environment so the instr
 
 First, we want to make sure we're running Java 9+. I try to stay with LTS releases so I'm using Java 11. Note that I would use Java 17 except my OS is still using Apache Maven 3.6.3, which does not appear to be compatible with Java 17.
 
-To install a newer version of Maven, this guide has good instructions for Debian-based Linux distributions. https://linuxize.com/post/how-to-install-apache-maven-on-debian-10/
+If you'd like to install a newer version of Maven, this guide has good instructions for Debian-based Linux distributions. https://linuxize.com/post/how-to-install-apache-maven-on-debian-10/
 
 As of 2021-11-18, we're still compiling for a Java 8 target, but we use the Java 9+ JavaDoc compiler as the results are much nicer and we have some JavaDoc markup that is not supported in Java 8.
 

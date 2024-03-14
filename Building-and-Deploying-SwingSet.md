@@ -27,6 +27,8 @@ OpenJDK 64-Bit Server VM (build 11.0.11+9-Ubuntu-0ubuntu2.20.04, mixed mode)
 user@domain:~$ javac -version
 javac 11.0.11
 ```
+If you get an error such as `update-java-alternatives: command not found` you may need to give the full path (normally /usr/sbin/update-java-alternatives) 
+
 If you see a warning of `update-alternatives: error: no alternatives for mozilla-javaplugin.so` it should be safe to ignore for SwingSet.
 
 Note that we could use `sudo update-alternatives --config java`, but that only changes the java version, not the javac version. `update-alternatives` would have to be run for each Java component.

@@ -132,7 +132,7 @@ OWASP Dependency-Check is configured in the parent POM but disabled by default.
 Run it with:
 
 ```bash
-mvn -Psecurity-scan clean verify
+mvn -Powasp-check clean verify
 ```
 
 Reports are generated under the target directories.
